@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Character set, mobile scaling, and page information -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Charls Oliver Duka">
@@ -12,12 +13,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
 
+  <!-- Main stylesheet -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
+  <!-- Accessibility: lets keyboard users skip the navigation -->
   <a class="skip-link" href="#main">Skip to main content</a>
 
+  <!-- HEADER: sticky top bar. Each nav link jumps to the section with the same id, in page order -->
   <header class="site-header" id="top">
     <div class="header-inner">
       <p class="prompt-title">oli@portfolio:~$</p>
@@ -30,7 +34,7 @@
           <li><a href="#hobbies">Hobbies</a></li>
           <li><a href="#goals">Goals</a></li>
           <li><a href="#links">Links</a></li>
-          <li><a href="#Gallery">Photo Gallery</a> </li>
+          <li><a href="#Gallery">Photo Gallery</a></li>
           <li><a href="resources.html">Resources</a></li>
         </ul>
       </nav>
@@ -39,7 +43,7 @@
 
   <main id="main">
 
-    <!-- HERO -->
+    <!-- HERO: name and typing effect (script.js fills the empty span with id "typed") -->
     <section class="hero" aria-labelledby="hero-title">
       <p class="hero-label">$ whoami</p>
       <h1 id="hero-title">Charls Oliver Duka</h1>
@@ -47,10 +51,12 @@
       <p class="hero-sub">Personal Profile Web Page</p>
     </section>
 
-    <!-- CONTENT GRID -->
+    <!-- CONTENT GRID: every card below is a "window" styled in style.css -->
     <div class="content-grid">
 
+      <!-- ABOUT ME: photo, intro, contact -->
       <section id="aboutMe" class="window wide">
+        <!-- Title bar: three colored dots and a file name -->
         <div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>aboutMe.txt</span></div>
         <div class="window-body about-layout">
           <figure class="photo">
@@ -61,18 +67,23 @@
             <h2><span class="prompt">$</span> cat about.txt</h2>
             <p>Hi! I'm <span class="highlight">Charls Oliver Duka</span>, 20 years old and a lifelong <span class="highlight">learner</span>.</p>
             <p>Contact: <a href="mailto:charlsduka@gmail.com" id="email">charlsduka@gmail.com</a></p>
+            <!-- Copy button and status message are controlled by script.js -->
             <button type="button" id="copy-email" class="btn">Copy email</button>
             <span id="copy-status" class="status" role="status"></span>
           </div>
         </div>
       </section>
 
+      <!-- EDUCATION: school table and the certificate viewer -->
       <section id="education" class="window wide">
         <div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>education.log</span></div>
         <div class="window-body">
           <h2><span class="prompt">$</span> ls education/</h2>
+
+          <!-- The wrapper lets the table scroll sideways on small screens -->
           <div class="table-wrap">
             <table>
+              <!-- Caption is visible only to screen readers -->
               <caption class="sr-only">Education details</caption>
               <thead>
                 <tr>
@@ -92,28 +103,62 @@
           </div>
 
           <h3>Certificates</h3>
-          <ul class="cert-grid">
-            <li class="cert">Certificate in Python</li>
-            <li class="cert">Certificate in Java</li>
-          </ul>
+
+          <!--
+            CERTIFICATE VIEWER (master-detail split pane)
+            - Fixed height, so 5 or 50 certificates take the same space on the page
+            - Left: scrollable list. Right: preview of the selected certificate
+            - Top: category tabs and search box. Bottom: terminal status bar
+            - The tabs, rows, and preview are built by script.js from its "certificates" list
+          -->
+          <div class="cert-viewer" id="cert-viewer">
+            <div class="cv-toolbar">
+              <div class="cv-tabs" id="cv-tabs" role="group" aria-label="Filter by category"></div>
+              <label class="sr-only" for="cv-search">Search certificates</label>
+              <input type="search" id="cv-search" class="cv-search" placeholder="grep certificates..." autocomplete="off">
+            </div>
+
+            <div class="cv-body">
+              <!-- Master: list of certificates (arrow keys move the selection) -->
+              <ul class="cv-list" id="cv-list" role="listbox" aria-label="Certificates" tabindex="0"></ul>
+
+              <!-- Detail: preview of the selected certificate -->
+              <div class="cv-preview">
+                <h4 class="cv-title" id="cv-title"></h4>
+                <p class="cv-meta" id="cv-meta"></p>
+                <iframe class="cv-frame" id="cv-frame" title="Certificate preview" hidden></iframe>
+                <div class="cv-actions">
+                  <a id="cv-open" href="#" target="_blank" rel="noopener noreferrer" hidden>Open PDF</a>
+                  <a id="cv-verify" href="#" target="_blank" rel="noopener noreferrer" hidden>Verify certificate</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Terminal status bar: updates as you filter and browse -->
+            <p class="cv-status" id="cv-status" role="status"></p>
+          </div>
+          <noscript><p>Turn on JavaScript to browse the certificates.</p></noscript>
         </div>
       </section>
 
+      <!-- PROJECTS -->
       <section id="projects" class="window wide">
         <div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>projects.sh</span></div>
         <div class="window-body">
           <h2><span class="prompt">$</span> ls projects/</h2>
           <ul class="project-list">
-            <li class="project"><strong>Aral-Kanto</strong> A free educational web platform concept for underserved Filipino learners.</li>
-            <figure class="photo">
-            <img src="../photos/aral kanto.jpg" alt="Photo of Aral-Kanto" width="300">
-            <figcaption>Aral Kanto</figcaption>
-          </figure>
-
+            <li class="project"><strong>Aral-Kanto</strong> A free educational web platform concept for underserved Filipino learners.
+              <!-- %20 is a space in the file name; a raw space fails the HTML validator -->
+              <figure class="photo">
+                <img src="../photos/aral%20kanto.jpg" alt="Photo of Aral-Kanto" width="300">
+                <figcaption>Aral Kanto</figcaption>
+              </figure>
+            </li>
           </ul>
         </div>
       </section>
 
+      <!-- EXPERIENCE -->
       <section id="experience" class="window">
         <div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>experience.sh</span></div>
         <div class="window-body">
@@ -122,6 +167,7 @@
         </div>
       </section>
 
+      <!-- HOBBIES: tags laid out with Flexbox -->
       <section id="hobbies" class="window">
         <div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>hobbies.md</span></div>
         <div class="window-body">
@@ -136,6 +182,7 @@
         </div>
       </section>
 
+      <!-- GOALS -->
       <section id="goals" class="window">
         <div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>goals.conf</span></div>
         <div class="window-body">
@@ -144,6 +191,7 @@
         </div>
       </section>
 
+      <!-- LINKS: external profiles open in a new tab (rel="noopener noreferrer" is a security best practice) -->
       <section id="links" class="window">
         <div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>links.txt</span></div>
         <div class="window-body">
@@ -155,25 +203,27 @@
         </div>
       </section>
 
-    
+      <!-- PHOTO GALLERY: placeholder for the photos -->
       <section id="Gallery" class="window wide">
-        <div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>photo.pnj</span></div>
+        <div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>photo.png</span></div>
         <div class="window-body">
           <h2><span class="prompt">$</span> ls Pictures/</h2>
           <p>insert photos</p>
-          
         </div>
       </section>
-      
+
     </div>
   </main>
 
+  <!-- FOOTER: the year is updated by script.js -->
   <footer class="site-footer">
     <p>&copy; <span id="year">2026</span> Charls Oliver Duka</p>
   </footer>
 
+  <!-- Back-to-top button: shown and hidden by script.js -->
   <button type="button" id="back-to-top" class="to-top" aria-label="Back to top">&uarr; Top</button>
 
+  <!-- JavaScript is loaded last so every element above already exists -->
   <script src="js/script.js"></script>
 </body>
 </html>
