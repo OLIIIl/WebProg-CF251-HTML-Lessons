@@ -1,100 +1,166 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="author" content="Charls Oliver Duka">
-<title>Charls Oliver Duka's Profile</title>
-<style>
-  body { background-color: #2b2f36; color: #f0f0f0; font-family: Arial, sans-serif; margin: 30px; }
-  a { color: #7fd1ae; }
-  h1, h2 { color: #7fd1ae; }
-  .highlight { font-weight: bold; color: #7fd1ae; }
-  table { border-collapse: collapse; }
-  th, td { border: 1px solid #888; padding: 6px 10px; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Charls Oliver Duka">
+  <meta name="description" content="Personal profile of Charls Oliver Duka, BS Computer Science student specializing in Cyber Security and Forensics.">
+  <title>Charls Oliver Duka's Profile</title>
+
+  <!-- Monospace font for the terminal look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
+  <a class="skip-link" href="#main">Skip to main content</a>
 
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <p class="prompt-title">oli@portfolio:~$</p>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#hobbies">Hobbies</a></li>
+          <li><a href="#goals">Goals</a></li>
+          <li><a href="#links">Links</a></li>
+          <li><a href="resources.html">Resources</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-<h1 id="top"> <I>Personal Profile Web Page</I></h1>
+  <main id="main">
 
-<p>
-<a href="#about">About Me</a> |
-<a href="#education">Education / Achievements</a> |
-<a href="#experience">IT Experience</a> |
-<a href="#hobbies">Hobbies & Interests</a> |
-<a href="#goals">Goals In Life / Dream</a> |
-<a href="#links">Links</a> |
-<a href="#gallery">Picture Gallery</a>
-</p>
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="hero-label">$ whoami</p>
+      <h1 id="hero-title">Charls Oliver Duka</h1>
+      <p class="hero-typed"><span id="typed" aria-live="off"></span><span class="cursor" aria-hidden="true">_</span></p>
+      <p class="hero-sub">Personal Profile Web Page</p>
+    </section>
 
-<div id="about">
-<h2><I>About Me</I></h2>
-<p>Charls Oliver Duka / 20 / contact information: <a href="mailto:charlsduka@gmail.com">charlsduka@gmail.com</a></p>
-<p> {LEARNER) </p>
-</div>
+    <!-- CONTENT GRID -->
+    <div class="content-grid">
 
-<div id="education">
-<h2>Education / Achievements</h2>
-<table>
-<tr>
-<th>School</th>
-<th>Program</th>
-<th>Specialization</th>
-</tr>
-<tr>
-<td>Asia Pacific College</td>
-<td>BS in Computer Science</td>
-<td>Cyber Security and Forensics</td>
-</tr>
-</table>
-<ol>
-<table>
-  <tr>
-  <th>Certificate in Pyton</th>
-  <th>Certificate in Java</th>
-  </tr>
-</table>
+      <section id="about" class="window wide">
+        <div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>about.txt</span></div>
+        <div class="window-body about-layout">
+          <figure class="photo">
+            <img src="photos/me.jpg" alt="Photo of Charls Oliver Duka" width="500">
+            <figcaption>Me</figcaption>
+          </figure>
+          <div>
+            <h2><span class="prompt">$</span> cat about.txt</h2>
+            <p>Hi! I'm <span class="highlight">Charls Oliver Duka</span>, 20 years old and a lifelong <span class="highlight">learner</span>.</p>
+            <p>Contact: <a href="mailto:charlsduka@gmail.com" id="email">charlsduka@gmail.com</a></p>
+            <button type="button" id="copy-email" class="btn">Copy email</button>
+            <span id="copy-status" class="status" role="status"></span>
+          </div>
+        </div>
+      </section>
 
+      <section id="education" class="window wide">
+        <div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>education.log</span></div>
+        <div class="window-body">
+          <h2><span class="prompt">$</span> ls education/</h2>
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">Education details</caption>
+              <thead>
+                <tr>
+                  <th scope="col">School</th>
+                  <th scope="col">Program</th>
+                  <th scope="col">Specialization</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Asia Pacific College</td>
+                  <td>BS in Computer Science</td>
+                  <td>Cyber Security and Forensics</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
+          <h3>Certificates</h3>
+          <ul class="cert-grid">
+            <li class="cert">Certificate in Python</li>
+            <li class="cert">Certificate in Java</li>
+          </ul>
+        </div>
+      </section>
 
+      <section id="projects" class="window wide">
+        <div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>projects.sh</span></div>
+        <div class="window-body">
+          <h2><span class="prompt">$</span> ls projects/</h2>
+          <ul class="project-list">
+            <li class="project"><strong>Arduino LCD Lyrics</strong>Shows song lyrics with timed text on a 16x2 I2C LCD using an Arduino Uno R4.</li>
+            <li class="project"><strong>Netflix ERD</strong>Database design in 3NF, built from an Excel content dataset.</li>
+            <li class="project"><strong>Spotify EER</strong>Enhanced entity-relationship model for a Spotify-style database.</li>
+            <li class="project"><strong>Aral-Kanto</strong>Free educational web platform concept for underserved Filipino learners.</li>
+          </ul>
+        </div>
+      </section>
 
-<div id="experience">
-<h2>IT Experience</h2>
-<p>Certificates in <span class="highlight">Python</span> and <span class="highlight">Java</span>.</p>
-</div>
+      <section id="experience" class="window">
+        <div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>experience.sh</span></div>
+        <div class="window-body">
+          <h2><span class="prompt">$</span> ./experience.sh</h2>
+          <p>Certificates in <span class="highlight">Python</span> and <span class="highlight">Java</span>.</p>
+        </div>
+      </section>
 
-<div id="hobbies">
-<h2>Hobbies & Interests</h2>
-<ul>
-<li>People watching</li>
-<li>Cycling</li>
-<li>Gaming</li>
-<li>Tinkering</li>
-<li>Lifelong learner</li>
-</ul>
-</div>
+      <section id="hobbies" class="window">
+        <div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>hobbies.md</span></div>
+        <div class="window-body">
+          <h2><span class="prompt">$</span> ls hobbies/</h2>
+          <ul class="tag-list">
+            <li>People watching</li>
+            <li>Cycling</li>
+            <li>Gaming</li>
+            <li>Tinkering</li>
+            <li>Lifelong learner</li>
+          </ul>
+        </div>
+      </section>
 
-<div id="goals">
-<h2>Goals In Life / Dream</h2>
-<p>To become a <span class="highlight">cyber security</span> or <span class="highlight">data analyst</span> with appropriate certificates.</p>
-</div>
+      <section id="goals" class="window">
+        <div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>goals.conf</span></div>
+        <div class="window-body">
+          <h2><span class="prompt">$</span> cat goals.conf</h2>
+          <p>To become a <span class="highlight">cyber security</span> professional or <span class="highlight">data analyst</span> with the appropriate certificates.</p>
+        </div>
+      </section>
 
-<div id="links">
-<h2>Links</h2>
-<ul>
-<li><a href="https://github.com/OLIIIl" target="_blank">GitHub</a></li>
-<li><a href="https://www.linkedin.com/in/charls-oliver-duka-669ba4377/" target="_blank">LinkedIn</a></li>
-</ul>
-</div>
+      <section id="links" class="window">
+        <div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>links.txt</span></div>
+        <div class="window-body">
+          <h2><span class="prompt">$</span> curl links</h2>
+          <ul class="link-list">
+            <li><a href="https://github.com/OLIIIl" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/charls-oliver-duka-669ba4377/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          </ul>
+        </div>
+      </section>
 
-<div id="gallery">
-<h2>Picture Gallery</h2>
-<img src="/photos/me.jpg" alt="Me" width="500">
-</div>
+    </div>
+  </main>
 
-<p><a href="#top">Back to top</a></p>
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2026</span> Charls Oliver Duka</p>
+  </footer>
 
+  <button type="button" id="back-to-top" class="to-top" aria-label="Back to top">&uarr; Top</button>
+
+  <script src="js/script.js"></script>
 </body>
 </html>
