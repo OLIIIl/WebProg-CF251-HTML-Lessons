@@ -1,13 +1,13 @@
 (() => {
-  const mount = document.getElementById("gallery-app");
-  if (!mount) return;
-
   if (!window.Vue) {
-    mount.textContent = "The gallery could not load. Check your internet connection and refresh.";
+    ["gallery-app", "guestbook-app"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = "This section could not load. Check your internet connection and refresh.";
+    });
     return;
   }
 
-  const { createApp, ref, computed, watch, nextTick } = Vue;
+  const { createApp, ref, reactive, computed, watch, nextTick } = Vue;
 
   const PHOTO_DIR = "../photos/";
 
@@ -26,7 +26,7 @@
 
   const pad = (n) => String(n).padStart(2, "0");
 
-  createApp({
+  const PhotoGallery = {
     template: `
       <div class="viewer" ref="root" tabindex="0" role="region" aria-label="Photo gallery" @keydown="onKey">
         <div class="viewer-bar">
@@ -144,5 +144,140 @@
         photoUrl, thumbUrl, setAlbum, select, move, focusRoot, onKey
       };
     }
-  }).mount(mount);
+  };
+
+  const Guestbook = {
+    template: `
+      <div class="viewer gb">
+        <div class="viewer-bar">
+          <span class="viewer-label">leave a message</span>
+          <span class="viewer-label">{{ entries.length }} {{ entries.length === 1 ? "entry" : "entries" }}</span>
+        </div>
+
+        <div class="split">
+          <form class="gb-form" novalidate @submit.prevent="submit">
+            <div class="gb-row">
+              <div class="gb-field">
+                <label for="gb-name">Name</label>
+                <input id="gb-name" class="input" type="text" maxlength="40" autocomplete="name" v-model="form.name">
+              </div>
+              <div class="gb-field">
+                <label for="gb-role">You are a</label>
+                <select id="gb-role" class="input" v-model="form.role">
+                  <option v-for="r in roles" :key="r" :value="r">{{ r }}</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="gb-field">
+              <span id="gb-rating-label">Rate this site</span>
+              <div class="gb-stars-row" role="group" aria-labelledby="gb-rating-label">
+                <button v-for="n in 5" :key="n" type="button" class="gb-star" :class="{ on: n <= form.rating }"
+                        :aria-pressed="n === form.rating" :aria-label="n + (n === 1 ? ' star' : ' stars')"
+                        @click="form.rating = form.rating === n ? 0 : n">&#9733;</button>
+              </div>
+            </div>
+
+            <fieldset class="gb-field">
+              <legend>What did you like?</legend>
+              <div class="gb-checks">
+                <label v-for="l in likes" :key="l">
+                  <input type="checkbox" :value="l" v-model="form.liked"> {{ l }}
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="gb-field">
+              <label for="gb-comment">Comment</label>
+              <textarea id="gb-comment" class="input" rows="3" :maxlength="MAX" v-model="form.comment"></textarea>
+              <span class="gb-count">{{ form.comment.length }}/{{ MAX }}</span>
+            </div>
+
+            <ul v-if="errors.length" class="gb-errors" role="alert">
+              <li v-for="e in errors" :key="e">{{ e }}</li>
+            </ul>
+
+            <div class="gb-actions">
+              <button type="submit" class="btn">Sign guestbook</button>
+              <button type="button" class="btn" @click="reset">Clear</button>
+            </div>
+          </form>
+
+          <div class="gb-entries" role="log" aria-label="Guestbook entries">
+            <p v-if="!entries.length" class="gb-empty">No entries yet. Be the first to sign.</p>
+            <article v-for="e in entries" :key="e.id" class="gb-entry">
+              <p class="gb-head">
+                <strong>{{ e.name }}</strong>
+                <span class="gb-meta">{{ e.role }}</span>
+                <span v-if="e.rating" class="gb-rating" :aria-label="e.rating + ' out of 5 stars'">{{ "\\u2605".repeat(e.rating) }}</span>
+              </p>
+              <p class="gb-text">{{ e.comment }}</p>
+              <ul v-if="e.liked.length" class="tag-list">
+                <li v-for="l in e.liked" :key="l">{{ l }}</li>
+              </ul>
+              <p class="gb-meta">{{ e.date }}</p>
+            </article>
+          </div>
+        </div>
+
+        <p class="viewer-status" role="status">{{ status }}</p>
+      </div>
+    `,
+
+    setup() {
+      const roles = ["Classmate", "Professor", "Recruiter", "Visitor"];
+      const likes = ["Design", "Content", "Photos", "Certificates"];
+      const MAX = 200;
+
+      const blank = () => ({ name: "", role: "Visitor", rating: 0, liked: [], comment: "" });
+      const form = reactive(blank());
+      const errors = ref([]);
+      const entries = ref([]);
+      const lastAdded = ref("");
+      let nextId = 1;
+
+      const status = computed(() => {
+        const count = entries.value.length;
+        const base = `$ ${count} ${count === 1 ? "entry" : "entries"} | not saved, cleared on refresh`;
+        return lastAdded.value ? `${base} | added: ${lastAdded.value}` : base;
+      });
+
+      const reset = () => {
+        Object.assign(form, blank());
+        errors.value = [];
+      };
+
+      const submit = () => {
+        const name = form.name.trim();
+        const comment = form.comment.trim();
+        const problems = [];
+        if (!name) problems.push("Name is required.");
+        if (comment.length < 5) problems.push("Comment needs at least 5 characters.");
+        errors.value = problems;
+        if (problems.length) return;
+
+        entries.value.unshift({
+          id: nextId++,
+          name,
+          role: form.role,
+          rating: form.rating,
+          liked: [...form.liked],
+          comment,
+          date: new Date().toLocaleString([], { dateStyle: "medium", timeStyle: "short" })
+        });
+        lastAdded.value = name;
+        reset();
+      };
+
+      return { roles, likes, MAX, form, errors, entries, status, reset, submit };
+    }
+  };
+
+  const mountApp = (id, component) => {
+    const el = document.getElementById(id);
+    if (el) createApp(component).mount(el);
+  };
+
+  mountApp("gallery-app", PhotoGallery);
+  mountApp("guestbook-app", Guestbook);
 })();

@@ -30,6 +30,7 @@
           <li><a href="#goals">Goals</a></li>
           <li><a href="#links">Links</a></li>
           <li><a href="#Gallery">Photo Gallery</a></li>
+          <li><a href="#guestbook">Guestbook</a></li>
           <li><a href="resources.html">Resources</a></li>
         </ul>
       </nav>
@@ -55,7 +56,7 @@
             <figcaption>Me</figcaption>
           </figure>
           <div>
-            <h2><span class="prompt">$</span> cat aboutMe.txt</h2>
+            <h2><span class="prompt">$</span> cat about.txt</h2>
             <p>Hi! I'm <span class="highlight">Charls Oliver Duka</span>, 20 years old and a lifelong <span class="highlight">learner</span>.</p>
             <p>Contact: <a href="mailto:charlsduka@gmail.com" id="email">charlsduka@gmail.com</a></p>
             <button type="button" id="copy-email" class="btn">Copy email</button>
@@ -95,10 +96,10 @@
             <div class="viewer-bar">
               <div class="tabs" id="cv-tabs" role="group" aria-label="Filter by category"></div>
               <label class="sr-only" for="cv-search">Search certificates</label>
-              <input type="search" id="cv-search" class="cv-search" placeholder="grep certificates..." autocomplete="off">
+              <input type="search" id="cv-search" class="input cv-search" placeholder="grep certificates..." autocomplete="off">
             </div>
 
-            <div class="cv-body">
+            <div class="split">
               <ul class="cv-list" id="cv-list" role="listbox" aria-label="Certificates" tabindex="0"></ul>
 
               <div class="cv-preview">
@@ -131,14 +132,13 @@
             </li>
           </ul>
         </div>
-        
       </section>
 
       <section id="experience" class="window">
         <div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>experience.sh</span></div>
         <div class="window-body">
           <h2><span class="prompt">$</span> ./experience.sh</h2>
-          <p>My current experience and exposure are rooted in my Computer Science coursework, where I have built practical projects across <span class="highlight">Linux, data management, data analytics, embedded systems, and web and Android development. Using Python, Java, C++, and SQL</span>, I focus on applying these concepts to real-world tasks—from designing normalized databases to building responsive interfaces and hardware-software integrations.   </p>
+          <p>Certificates in <span class="highlight">Python</span> and <span class="highlight">Java</span>.</p>
         </div>
       </section>
 
@@ -181,6 +181,15 @@
           <h2><span class="prompt">$</span> ls Pictures/</h2>
           <div id="gallery-app"><p>Loading gallery...</p></div>
           <noscript><p>Turn on JavaScript to view the photo gallery.</p></noscript>
+        </div>
+      </section>
+
+      <section id="guestbook" class="window wide">
+        <div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>guestbook.log</span></div>
+        <div class="window-body">
+          <h2><span class="prompt">$</span> ./sign_guestbook.sh</h2>
+          <div id="guestbook-app"><p>Loading guestbook...</p></div>
+          <noscript><p>Turn on JavaScript to use the guestbook.</p></noscript>
         </div>
       </section>
 
