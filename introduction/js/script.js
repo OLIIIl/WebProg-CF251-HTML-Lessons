@@ -1,5 +1,3 @@
-// ===== 1. Typing effect in the hero section =====
-// phrases: the texts to type. charIndex: letters showing now. deleting: typing or erasing.
 const phrases = [
   "BS Computer Science Student",
   "Cyber Security and Forensics",
@@ -10,106 +8,77 @@ let phraseIndex = 0;
 let charIndex = 0;
 let deleting = false;
 
-// Adds or removes one letter, then schedules itself again with setTimeout
-function typeLoop() {
+const typeLoop = () => {
   const current = phrases[phraseIndex];
-
-  if (deleting) {
-    charIndex--;
-  } else {
-    charIndex++;
-  }
+  charIndex += deleting ? -1 : 1;
   typedEl.textContent = current.slice(0, charIndex);
 
   let delay = deleting ? 40 : 80;
-
   if (!deleting && charIndex === current.length) {
-    delay = 1500;          // pause when the phrase is complete
     deleting = true;
+    delay = 1500;
   } else if (deleting && charIndex === 0) {
     deleting = false;
     phraseIndex = (phraseIndex + 1) % phrases.length;
     delay = 400;
   }
   setTimeout(typeLoop, delay);
-}
+};
 
-// Skip the animation if the user prefers reduced motion
 if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   typedEl.textContent = phrases[0];
 } else {
   typeLoop();
 }
 
-// ===== 2. Copy email button (with feedback message) =====
 const copyBtn = document.getElementById("copy-email");
 const copyStatus = document.getElementById("copy-status");
 const emailText = document.getElementById("email").textContent;
 let copyTimer;
 
-copyBtn.addEventListener("click", function () {
-  // writeText returns a Promise; if the Clipboard API is missing, go straight to the error message
+const showCopyStatus = (message) => {
+  copyStatus.textContent = message;
+  clearTimeout(copyTimer);
+  copyTimer = setTimeout(() => { copyStatus.textContent = ""; }, 2500);
+};
+
+copyBtn.addEventListener("click", () => {
   const copied = navigator.clipboard
     ? navigator.clipboard.writeText(emailText)
     : Promise.reject();
 
   copied
-    .then(function () {
-      copyStatus.textContent = "Copied to clipboard!";
-    })
-    .catch(function () {
-      copyStatus.textContent = "Could not copy. Please copy it manually.";
-    });
-
-  // Clear the message after 2.5 seconds (the old timer is cancelled first)
-  clearTimeout(copyTimer);
-  copyTimer = setTimeout(function () {
-    copyStatus.textContent = "";
-  }, 2500);
+    .then(() => showCopyStatus("Copied to clipboard!"))
+    .catch(() => showCopyStatus("Could not copy. Please copy it manually."));
 });
 
-// ===== 3. Back-to-top button (shows after scrolling) =====
 const toTop = document.getElementById("back-to-top");
 
-window.addEventListener("scroll", function () {
+window.addEventListener("scroll", () => {
   toTop.classList.toggle("show", window.scrollY > 300);
 });
 
-toTop.addEventListener("click", function () {
+toTop.addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
-// ===== 4. Highlight the nav link of the section being viewed =====
-const sections = document.querySelectorAll("main section[id]");
 const navLinks = document.querySelectorAll(".nav-list a");
 
-// Fires when a section enters the middle band of the screen (set by rootMargin)
-const observer = new IntersectionObserver(function (entries) {
-  entries.forEach(function (entry) {
-    if (entry.isIntersecting) {
-      navLinks.forEach(function (link) {
-        link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
-      });
-    }
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    navLinks.forEach((link) => {
+      link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
+    });
   });
 }, { rootMargin: "-40% 0px -55% 0px" });
 
-sections.forEach(function (section) {
-  observer.observe(section);
-});
+document.querySelectorAll("main section[id]").forEach((section) => observer.observe(section));
 
-// ===== 5. Auto-update the footer year =====
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// ===== 6. Certificate viewer (master-detail split pane) =====
-// PDFs live in the certificates folder next to the folder that holds index.html
 const CERT_DIR = "../certificates/";
 
-// TO ADD A CERTIFICATE: add one line here.
-//   title:    name shown in the list and preview
-//   category: used for the tabs (a new category creates a new tab automatically)
-//   file:     PDF file name inside the certificates folder
-//   verify:   OPTIONAL link to an online verification page
 const certificates = [
   { title: "Programming Foundations Databases", category: "Databases", file: "Programming Foundations Databases.pdf" },
   { title: "CompTIA Security+ (SY0-701) Cert Prep by Infosec", category: "Security", file: "CompTIA Security+ (SY0-701) Cert Prep by Infosec.pdf" },
@@ -126,7 +95,6 @@ const certificates = [
 const viewer = document.getElementById("cert-viewer");
 
 if (viewer) {
-  // Elements of the viewer
   const tabsEl = document.getElementById("cv-tabs");
   const searchEl = document.getElementById("cv-search");
   const listEl = document.getElementById("cv-list");
@@ -137,69 +105,86 @@ if (viewer) {
   const verifyEl = document.getElementById("cv-verify");
   const statusEl = document.getElementById("cv-status");
 
-  // State
-  let activeCategory = "All";   // selected tab
-  let query = "";               // text in the search box
-  let visible = [];             // certificates left after filtering
-  let selected = 0;             // position of the selected one inside "visible"
-  let frameTimer;               // delays loading the PDF while arrowing quickly
+  const categories = ["All", ...new Set(certificates.map((c) => c.category))];
+  let activeCategory = "All";
+  let query = "";
+  let visible = [];
+  let selected = 0;
+  let frameTimer;
 
-  // "All" plus every category found in the list, without duplicates
-  const categories = ["All"].concat(
-    certificates
-      .map(function (c) { return c.category; })
-      .filter(function (c, i, all) { return all.indexOf(c) === i; })
-  );
+  const pad = (n) => String(n).padStart(2, "0");
 
-  // Turns 3 into "03"
-  function pad(n) {
-    return String(n).padStart(2, "0");
-  }
-
-  // Build the category tabs, each with its count
-  categories.forEach(function (name) {
-    const count = name === "All"
+  const countIn = (name) =>
+    name === "All"
       ? certificates.length
-      : certificates.filter(function (c) { return c.category === name; }).length;
+      : certificates.filter((c) => c.category === name).length;
 
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "cv-tab";
-    btn.textContent = name + " (" + count + ")";
-    btn.setAttribute("aria-pressed", String(name === activeCategory));
+  const updateStatus = () => {
+    const position = visible.length ? selected + 1 : 0;
+    let text = `$ ${position}/${visible.length} shown | ${certificates.length} total | filter: ${activeCategory}`;
+    if (query.trim()) text += ` | search: "${query.trim()}"`;
+    statusEl.textContent = `${text} | ↑ ↓ to browse`;
+  };
 
-    btn.addEventListener("click", function () {
-      activeCategory = name;
-      tabsEl.querySelectorAll(".cv-tab").forEach(function (b) {
-        b.setAttribute("aria-pressed", String(b === btn));
-      });
-      applyFilter();
+  const clearPreview = () => {
+    clearTimeout(frameTimer);
+    listEl.removeAttribute("aria-activedescendant");
+    titleEl.textContent = "No certificate selected";
+    metaEl.textContent = "";
+    frameEl.removeAttribute("src");
+    frameEl.hidden = true;
+    openEl.hidden = true;
+    verifyEl.hidden = true;
+  };
+
+  const keepRowInView = (row) => {
+    const top = row.offsetTop;
+    const bottom = top + row.offsetHeight;
+    if (top < listEl.scrollTop) {
+      listEl.scrollTop = top;
+    } else if (bottom > listEl.scrollTop + listEl.clientHeight) {
+      listEl.scrollTop = bottom - listEl.clientHeight;
+    }
+  };
+
+  const showSelected = () => {
+    updateStatus();
+
+    const cert = visible[selected];
+    if (!cert) {
+      clearPreview();
+      return;
+    }
+
+    Array.from(listEl.children).forEach((row, i) => {
+      row.setAttribute("aria-selected", String(i === selected));
     });
+    const row = listEl.children[selected];
+    listEl.setAttribute("aria-activedescendant", row.id);
+    keepRowInView(row);
 
-    tabsEl.appendChild(btn);
-  });
+    titleEl.textContent = cert.title;
+    metaEl.textContent = `category: ${cert.category} | type: PDF`;
 
-  // Keep only the certificates that match the tab and the search text
-  function applyFilter() {
-    const q = query.trim().toLowerCase();
-    const current = visible[selected];   // remember the selection so it survives filtering
+    const url = encodeURI(CERT_DIR + cert.file);
+    openEl.href = url;
+    openEl.hidden = false;
 
-    visible = certificates.filter(function (c) {
-      const inCategory = activeCategory === "All" || c.category === activeCategory;
-      const matches = c.title.toLowerCase().includes(q) || c.category.toLowerCase().includes(q);
-      return inCategory && matches;
-    });
+    verifyEl.hidden = !cert.verify;
+    if (cert.verify) verifyEl.href = cert.verify;
 
-    selected = Math.max(0, visible.indexOf(current));   // back to the first row if it was filtered out
-    renderList();
-    showSelected();
-  }
+    const src = `${url}#toolbar=0&navpanes=0&view=FitH`;
+    frameEl.hidden = false;
+    clearTimeout(frameTimer);
+    frameTimer = setTimeout(() => {
+      if (frameEl.getAttribute("src") !== src) frameEl.src = src;
+    }, 150);
+  };
 
-  // Draw the rows of the list (text is set with textContent, so nothing is read as HTML)
-  function renderList() {
+  const renderList = () => {
     listEl.textContent = "";
 
-    if (visible.length === 0) {
+    if (!visible.length) {
       const empty = document.createElement("li");
       empty.className = "cv-empty";
       empty.setAttribute("role", "presentation");
@@ -208,106 +193,66 @@ if (viewer) {
       return;
     }
 
-    visible.forEach(function (cert, i) {
-      const li = document.createElement("li");
-      li.id = "cv-item-" + i;
-      li.setAttribute("role", "option");
-      li.title = cert.title;
+    visible.forEach((cert, i) => {
+      const row = document.createElement("li");
+      row.id = `cv-item-${i}`;
+      row.title = cert.title;
+      row.setAttribute("role", "option");
 
       const num = document.createElement("span");
       num.className = "cv-num";
-      num.textContent = pad(certificates.indexOf(cert) + 1);   // number stays the same while filtering
+      num.textContent = pad(certificates.indexOf(cert) + 1);
 
-      li.append(num, cert.title);
-      li.addEventListener("click", function () {
+      row.append(num, cert.title);
+      row.addEventListener("click", () => {
         selected = i;
         showSelected();
-        listEl.focus();   // so the arrow keys work right after a click
+        listEl.focus();
       });
-      listEl.appendChild(li);
+      listEl.appendChild(row);
     });
-  }
+  };
 
-  // Update the highlighted row, the preview panel, and the status bar
-  function showSelected() {
-    const cert = visible[selected];
+  const applyFilter = () => {
+    const q = query.trim().toLowerCase();
+    const current = visible[selected];
 
-    // Status bar text, like a terminal prompt
-    let status = "$ " + (cert ? selected + 1 : 0) + "/" + visible.length + " shown | " +
-      certificates.length + " total | filter: " + activeCategory;
-    if (query.trim()) {
-      status += " | search: \"" + query.trim() + "\"";
-    }
-    statusEl.textContent = status + " | ↑ ↓ to browse";
+    visible = certificates.filter((c) =>
+      (activeCategory === "All" || c.category === activeCategory) &&
+      (c.title.toLowerCase().includes(q) || c.category.toLowerCase().includes(q))
+    );
 
-    // Nothing matches: clear the preview
-    if (!cert) {
-      clearTimeout(frameTimer);
-      listEl.removeAttribute("aria-activedescendant");
-      titleEl.textContent = "No certificate selected";
-      metaEl.textContent = "";
-      frameEl.removeAttribute("src");
-      frameEl.hidden = true;
-      openEl.hidden = true;
-      verifyEl.hidden = true;
-      return;
-    }
+    selected = Math.max(0, visible.indexOf(current));
+    renderList();
+    showSelected();
+  };
 
-    // Mark the selected row
-    Array.from(listEl.children).forEach(function (li, i) {
-      li.setAttribute("aria-selected", String(i === selected));
-    });
-    const item = listEl.children[selected];
-    listEl.setAttribute("aria-activedescendant", item.id);
-
-    // Scroll the list only if the row is outside the visible part (the page itself never scrolls)
-    if (item.offsetTop < listEl.scrollTop) {
-      listEl.scrollTop = item.offsetTop;
-    } else if (item.offsetTop + item.offsetHeight > listEl.scrollTop + listEl.clientHeight) {
-      listEl.scrollTop = item.offsetTop + item.offsetHeight - listEl.clientHeight;
-    }
-
-    // Preview panel
-    titleEl.textContent = cert.title;
-    metaEl.textContent = "category: " + cert.category + " | type: PDF";
-
-    const url = encodeURI(CERT_DIR + cert.file);   // encodeURI turns spaces into %20
-    openEl.href = url;
-    openEl.hidden = false;
-
-    if (cert.verify) {
-      verifyEl.href = cert.verify;
-      verifyEl.hidden = false;
-    } else {
-      verifyEl.hidden = true;
-    }
-
-    // Load the PDF after a short pause, so quick arrow-key browsing does not load every file
-    const src = url + "#toolbar=0&navpanes=0&view=FitH";
-    frameEl.hidden = false;
-    clearTimeout(frameTimer);
-    frameTimer = setTimeout(function () {
-      if (frameEl.getAttribute("src") !== src) {
-        frameEl.src = src;
-      }
-    }, 150);
-  }
-
-  // Move the selection up or down, stopping at the first and last row
-  function move(step) {
-    if (visible.length === 0) return;
+  const move = (step) => {
+    if (!visible.length) return;
     selected = Math.min(Math.max(selected + step, 0), visible.length - 1);
     showSelected();
-  }
+  };
 
-  // Search box: filter while typing
-  searchEl.addEventListener("input", function () {
+  categories.forEach((name) => {
+    const tab = document.createElement("button");
+    tab.type = "button";
+    tab.className = "tab";
+    tab.textContent = `${name} (${countIn(name)})`;
+    tab.setAttribute("aria-pressed", String(name === activeCategory));
+    tab.addEventListener("click", () => {
+      activeCategory = name;
+      tabsEl.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-pressed", String(t === tab)));
+      applyFilter();
+    });
+    tabsEl.appendChild(tab);
+  });
+
+  searchEl.addEventListener("input", () => {
     query = searchEl.value;
     applyFilter();
   });
 
-  // Keyboard: arrows work in the list and in the search box
-  viewer.addEventListener("keydown", function (e) {
+  viewer.addEventListener("keydown", (e) => {
     const inList = e.target === listEl;
     const inSearch = e.target === searchEl;
     if (!inList && !inSearch) return;
@@ -325,11 +270,10 @@ if (viewer) {
       query = "";
       applyFilter();
     } else {
-      return;   // any other key keeps its normal behavior
+      return;
     }
-    e.preventDefault();   // stops the page from scrolling
+    e.preventDefault();
   });
 
-  // Show the first certificate on load
   applyFilter();
 }
