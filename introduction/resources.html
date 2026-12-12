@@ -4,90 +4,250 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Charls Oliver Duka">
-  <meta name="description" content="Resources used to build the personal profile website of Charls Oliver Duka.">
+  <meta name="description" content="Resources and references used to build the personal profile website">
   <title>Resources - Charls Oliver Duka</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  
-  <h1>Resources</h1>
-  <p><a href="index.html">&larr; Back to Profile</a></p>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-  <table border="1">
-    <caption>Resources used</caption>
-    <thead>
-      <tr>
-        <th scope="col">Resource</th>
-        <th scope="col">Link</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Design help query</td>
-        <td><a href="https://claude.ai/share/9d85d1ae-71d4-4749-9b23-4a400c01fdd6" target="_blank" rel="noopener noreferrer">Claude shared chat</a></td>
-      </tr>
-      <tr>
-        <td>Fira Code font</td>
-        <td><a href="https://fonts.google.com/specimen/Fira+Code" target="_blank" rel="noopener noreferrer">Google Fonts</a></td>
-      </tr>
-      <tr>
-        <td>Clipboard API (copy email button)</td>
-        <td><a href="https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API" target="_blank" rel="noopener noreferrer">MDN</a></td>
-      </tr>
-      <tr>
-        <td>IntersectionObserver (active nav link)</td>
-        <td><a href="https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API" target="_blank" rel="noopener noreferrer">MDN</a></td>
-      </tr>
-      <tr>
-        <td>CSS Grid</td>
-        <td><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout" target="_blank" rel="noopener noreferrer">MDN</a></td>
-      </tr>
-      <tr>
-        <td>CSS Flexbox</td>
-        <td><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout" target="_blank" rel="noopener noreferrer">MDN</a></td>
-      </tr>
-      <tr>
-        <td>prefers-reduced-motion</td>
-        <td><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank" rel="noopener noreferrer">MDN</a></td>
-      </tr>
-      <tr>
-        <td>setTimeout(): Runs a function after a delay, which drives the typing effect.</td>
-        <td><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout" target="_blank" rel="noopener noreferrer">MDN</a></td>
-      </tr>
-      <tr>
-        <td>scroll event: Fires when the page scrolls, used to show the back-to-top button.</td>
-        <td><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/scroll_event" target="_blank" rel="noopener noreferrer">MDN</a></td>
-      </tr>
-      <tr>
-        <td>getFullYear(): Returns the current year for the footer.</td>
-        <td><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getFullYear" target="_blank" rel="noopener noreferrer">MDN</a></td>
-      </tr>
-      <tr>
-        <td>clamp(): Sets a font size that scales between a minimum and maximum.</td>
-        <td><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/clamp" target="_blank" rel="noopener noreferrer">MDN</a></td>
-      </tr>
-      <tr>
-        <td>Vue.js (photo gallery)</td>
-        <td><a href="https://vuejs.org" target="_blank" rel="noopener noreferrer">Vue.js</a></td>
-      </tr>
-      <tr>
-        <td>jsDelivr CDN (loads Vue.js)</td>
-        <td><a href="https://www.jsdelivr.com" target="_blank" rel="noopener noreferrer">jsDelivr</a></td>
-      </tr>
-      <tr>
-        <td>W3Schools Vue v-for picture gallery sample (v-for concept)</td>
-        <td><a href="https://www.w3schools.com/vue/tryit.php?filename=tryvue_v-for_foodImgs2" target="_blank" rel="noopener noreferrer">W3Schools</a></td>
-      </tr>
-      <tr>
-        <td>HTML validator</td>
-        <td><a href="https://validator.w3.org/" target="_blank" rel="noopener noreferrer">W3C</a></td>
-      </tr>
-      <tr>
-        <td>CSS validator</td>
-        <td><a href="https://jigsaw.w3.org/css-validator/" target="_blank" rel="noopener noreferrer">W3C</a></td>
-      </tr>
-    </tbody>
-  </table>
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <p class="prompt-title">oli@portfolio:~$</p>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html#aboutMe">About Me</a></li>
+          <li><a href="index.html#education">Education</a></li>
+          <li><a href="index.html#projects">Projects</a></li>
+          <li><a href="index.html#experience">Experience</a></li>
+          <li><a href="index.html#hobbies">Hobbies</a></li>
+          <li><a href="index.html#goals">Goals</a></li>
+          <li><a href="index.html#links">Links</a></li>
+          <li><a href="index.html#Gallery">Photo Gallery</a></li>
+          <li><a href="index.html#guestbook">Guestbook</a></li>
+          <li><a class="active" href="resources.html" aria-current="page">Resources</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="hero-label">$ cat resources.txt</p>
+      <h1 id="hero-title">Resources</h1>
+      <p class="hero-sub">Everything used to build this website.</p>
+      <p class="hero-sub"><a href="index.html">&larr; Back to Profile</a></p>
+    </section>
+
+    <div class="content-grid">
+
+      <section class="window wide" aria-labelledby="ai-title">
+        <div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>ai_assistance.log</span></div>
+        <div class="window-body">
+          <h2 id="ai-title"><span class="prompt">$</span> cat ai_assistance.log</h2>
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">AI assistance</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Resource</th>
+                  <th scope="col">Used for</th>
+                  <th scope="col">Link</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Design help query</td>
+                  <td>AI-assisted design and code help</td>
+                  <td><a href="https://claude.ai/share/9d85d1ae-71d4-4749-9b23-4a400c01fdd6" target="_blank" rel="noopener noreferrer">Claude shared chat</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="window wide" aria-labelledby="tools-title">
+        <div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>tools.conf</span></div>
+        <div class="window-body">
+          <h2 id="tools-title"><span class="prompt">$</span> ls tools/</h2>
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">Fonts, libraries, and samples</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Resource</th>
+                  <th scope="col">Used for</th>
+                  <th scope="col">Link</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Fira Code font</td>
+                  <td>Monospace font for the terminal look</td>
+                  <td><a href="https://fonts.google.com/specimen/Fira+Code" target="_blank" rel="noopener noreferrer">Google Fonts</a></td>
+                </tr>
+                <tr>
+                  <td>Vue.js</td>
+                  <td>Photo gallery and guestbook components</td>
+                  <td><a href="https://vuejs.org" target="_blank" rel="noopener noreferrer">Vue.js</a></td>
+                </tr>
+                <tr>
+                  <td>jsDelivr CDN</td>
+                  <td>Loads Vue.js into the page</td>
+                  <td><a href="https://www.jsdelivr.com" target="_blank" rel="noopener noreferrer">jsDelivr</a></td>
+                </tr>
+                <tr>
+                  <td>Vue v-for picture gallery sample</td>
+                  <td>The v-for idea behind the photo gallery</td>
+                  <td><a href="https://www.w3schools.com/vue/tryit.php?filename=tryvue_v-for_foodImgs2" target="_blank" rel="noopener noreferrer">W3Schools</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="window wide" aria-labelledby="docs-title">
+        <div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>docs.md</span></div>
+        <div class="window-body">
+          <h2 id="docs-title"><span class="prompt">$</span> man features</h2>
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">Documentation used for the website features</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Resource</th>
+                  <th scope="col">Used for</th>
+                  <th scope="col">Link</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Clipboard API</td>
+                  <td>Copy email button</td>
+                  <td><a href="https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API" target="_blank" rel="noopener noreferrer">MDN</a></td>
+                </tr>
+                <tr>
+                  <td>IntersectionObserver</td>
+                  <td>Active nav link</td>
+                  <td><a href="https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API" target="_blank" rel="noopener noreferrer">MDN</a></td>
+                </tr>
+                <tr>
+                  <td>CSS Grid</td>
+                  <td>Page and card layouts</td>
+                  <td><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout" target="_blank" rel="noopener noreferrer">MDN</a></td>
+                </tr>
+                <tr>
+                  <td>CSS Flexbox</td>
+                  <td>Header, navigation, and tags</td>
+                  <td><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout" target="_blank" rel="noopener noreferrer">MDN</a></td>
+                </tr>
+                <tr>
+                  <td>CSS custom properties</td>
+                  <td>Theme colors defined in one place</td>
+                  <td><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties" target="_blank" rel="noopener noreferrer">MDN</a></td>
+                </tr>
+                <tr>
+                  <td>clamp()</td>
+                  <td>Sets a font size that scales between a minimum and maximum.</td>
+                  <td><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/clamp" target="_blank" rel="noopener noreferrer">MDN</a></td>
+                </tr>
+                <tr>
+                  <td>prefers-reduced-motion</td>
+                  <td>Turns off animations for users who prefer less motion</td>
+                  <td><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank" rel="noopener noreferrer">MDN</a></td>
+                </tr>
+                <tr>
+                  <td>setTimeout()</td>
+                  <td>Runs a function after a delay, which drives the typing effect.</td>
+                  <td><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout" target="_blank" rel="noopener noreferrer">MDN</a></td>
+                </tr>
+                <tr>
+                  <td>scroll event</td>
+                  <td>Fires when the page scrolls, used to show the back-to-top button.</td>
+                  <td><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/scroll_event" target="_blank" rel="noopener noreferrer">MDN</a></td>
+                </tr>
+                <tr>
+                  <td>getFullYear()</td>
+                  <td>Returns the current year for the footer.</td>
+                  <td><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getFullYear" target="_blank" rel="noopener noreferrer">MDN</a></td>
+                </tr>
+                <tr>
+                  <td>iframe element</td>
+                  <td>PDF preview in the certificate viewer</td>
+                  <td><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe" target="_blank" rel="noopener noreferrer">MDN</a></td>
+                </tr>
+                <tr>
+                  <td>ARIA</td>
+                  <td>Accessibility roles and labels</td>
+                  <td><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA" target="_blank" rel="noopener noreferrer">MDN</a></td>
+                </tr>
+                <tr>
+                  <td>Vue list rendering (v-for)</td>
+                  <td>Builds the album tabs, thumbnails, and guestbook entries</td>
+                  <td><a href="https://vuejs.org/guide/essentials/list.html" target="_blank" rel="noopener noreferrer">Vue.js Docs</a></td>
+                </tr>
+                <tr>
+                  <td>Vue computed properties</td>
+                  <td>Album filtering and the status bars</td>
+                  <td><a href="https://vuejs.org/guide/essentials/computed.html" target="_blank" rel="noopener noreferrer">Vue.js Docs</a></td>
+                </tr>
+                <tr>
+                  <td>Vue form input bindings</td>
+                  <td>Guestbook form</td>
+                  <td><a href="https://vuejs.org/guide/essentials/forms.html" target="_blank" rel="noopener noreferrer">Vue.js Docs</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="window wide" aria-labelledby="validators-title">
+        <div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>validators.sh</span></div>
+        <div class="window-body">
+          <h2 id="validators-title"><span class="prompt">$</span> ./validate.sh</h2>
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">Validation tools</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Resource</th>
+                  <th scope="col">Used for</th>
+                  <th scope="col">Link</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>HTML validator</td>
+                  <td>Checking the HTML for errors</td>
+                  <td><a href="https://validator.w3.org/" target="_blank" rel="noopener noreferrer">W3C</a></td>
+                </tr>
+                <tr>
+                  <td>CSS validator</td>
+                  <td>Checking the CSS for errors</td>
+                  <td><a href="https://jigsaw.w3.org/css-validator/" target="_blank" rel="noopener noreferrer">W3C</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Charls Oliver Duka</p>
+  </footer>
 
 </body>
 </html>
